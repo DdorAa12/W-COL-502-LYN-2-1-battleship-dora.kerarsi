@@ -1,9 +1,8 @@
 <?php
-// function getpos(fgets){
-//     print_r((fgets(STDIN)));
-// }
+
 function colle($row, $col, $coor)
 {
+    $full = [];
     for ($j = 0; $j < $col; $j++) {
         for ($i = 0; $i < $row; $i++) {
             if ($i == 0) {
@@ -17,6 +16,7 @@ function colle($row, $col, $coor)
             $c = $i;
             foreach ($coor as $v) {
                 if ($v[0] == $i && $v[1] == $j) {
+                    array_push($full , $v);
                     echo '| x ';
                     $p++;
                 }
@@ -36,5 +36,11 @@ function colle($row, $col, $coor)
         }
         echo '---+';
     }
+
+    return $full;
 }
+
+// function getpos(){
+//     fgets(STDIN);
+// }
 // colle(5, 3, [[1, 0], [3, 2]]);
